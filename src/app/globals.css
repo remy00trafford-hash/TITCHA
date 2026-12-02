@@ -375,3 +375,12 @@ button,a,input,textarea,select{letter-spacing:inherit}
 .summary-line-space{height:3px}
 .summary-content{overflow:visible}
 @media(max-width:640px){.summary-result{padding:17px}.summary-document h3{font-size:15px}.summary-document p{font-size:12px}}
+
+/* Cours transcrits : lecture structurée et responsive */
+.transcript-document{grid-column:1/-1;width:100%;margin-top:18px;padding:clamp(18px,3vw,30px);border:1px solid #e5e9f2;border-radius:16px;background:#fff;color:#263653;line-height:1.85;overflow-wrap:anywhere}
+.transcript-heading{margin:24px 0 10px;padding-bottom:9px;border-bottom:1px solid #e8ecf4;color:#1d2e55;font-weight:800;line-height:1.35}
+.transcript-heading:first-child{margin-top:0}.transcript-document h2.transcript-heading{font-size:1.35rem;color:#243d85}.transcript-document h3.transcript-heading{font-size:1.12rem}.transcript-document h4.transcript-heading{font-size:1rem;border:0;padding:0;margin:17px 0 7px}
+.transcript-paragraph{margin:0 0 13px;font-size:14px;line-height:1.9;color:#35425d}.transcript-document strong{font-weight:800;color:#203b85}
+.transcript-list-item{display:flex;align-items:flex-start;gap:11px;margin:7px 0 7px 5px}.transcript-list-item>span{flex:0 0 24px;color:#4059c8;font-weight:800}.transcript-list-item p{margin:0;flex:1;font-size:14px;line-height:1.8;color:#35425d}
+.transcript-table-wrap{width:100%;overflow-x:auto;margin:16px 0;border:1px solid #e3e8f2;border-radius:10px}.transcript-table{width:100%;border-collapse:collapse;min-width:420px;font-size:13px;line-height:1.65}.transcript-table th,.transcript-table td{padding:11px 13px;border-bottom:1px solid #e8ecf3;border-right:1px solid #e8ecf3;text-align:left;vertical-align:top}.transcript-table th{background:#f2f5ff;color:#243b83;font-weight:800}.transcript-table tr:last-child td{border-bottom:0}.transcript-table th:last-child,.transcript-table td:last-child{border-right:0}.transcript-page-break{border:0;border-top:2px dashed #dce2ef;margin:25px 0}
+@media(max-width:640px){.transcript-document{padding:16px}.transcript-paragraph,.transcript-list-item p{font-size:13px}.transcript-document h2.transcript-heading{font-size:1.18rem}.transcript-table th,.transcript-table td{padding:9px;font-size:12px}}
