@@ -358,3 +358,20 @@ button,a,input,textarea,select{letter-spacing:inherit}
 .original-course-preview img{display:block;max-width:100%;max-height:850px;object-fit:contain;align-self:flex-start;border-radius:8px}
 .original-course-preview iframe{width:100%;height:min(80vh,850px);border:0;border-radius:8px;background:#fff}
 .original-course-preview small{color:var(--muted-foreground,#64748b)}
+
+
+/* TITCHA — fiche de cours : lecture structurée et confortable */
+.summary-source-title{margin:5px 0 0;color:#74809a;font-size:12px}
+.summary-loading{margin:20px 0 4px;padding:18px;border-radius:12px;background:#f6f7fc;color:#53617d;font-size:13px}
+.summary-document{display:flex;flex-direction:column;gap:9px;color:#273653}
+.summary-document h3{margin:22px 0 5px;padding:0 0 9px;border-bottom:1px solid #e7eaf3;color:#24365f;font-size:17px;line-height:1.4}
+.summary-document h3:first-child{margin-top:0}
+.summary-document p{margin:0;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.summary-document strong{color:#243b83;font-weight:800}
+.summary-numbered,.summary-bullet{display:flex;align-items:flex-start;gap:11px;padding:5px 0}
+.summary-numbered>span{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:8px;background:#e9edff;color:#344fc1;font-size:11px;font-weight:850}
+.summary-bullet>span{flex:0 0 14px;color:#5266d5;font-weight:900}
+.summary-numbered p,.summary-bullet p{flex:1}
+.summary-line-space{height:3px}
+.summary-content{overflow:visible}
+@media(max-width:640px){.summary-result{padding:17px}.summary-document h3{font-size:15px}.summary-document p{font-size:12px}}
