@@ -45,7 +45,9 @@ Deno.serve(async(req:Request)=>{
   const callModel=async(modelName:string,maxAttempts:number)=>{
    let lastStatus=0,lastBody="";
    for(let attempt=0;attempt<maxAttempts;attempt++){
-    const response=await timedFetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(modelName)+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:requestBody},20000);
+    let response:Response;
+    try{response=await timedFetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(modelName)+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:requestBody},45000);}
+    catch(error){lastStatus=408;lastBody=error instanceof Error?error.message:"Délai de réponse Gemini dépassé.";if(attempt===maxAttempts-1)break;await new Promise(resolve=>setTimeout(resolve,1200*Math.pow(2,attempt)));continue;}
     if(response.ok)return await response.json();
     lastStatus=response.status;lastBody=(await response.text()).slice(0,350);
     if(!retryable(response.status)||attempt===maxAttempts-1)break;
