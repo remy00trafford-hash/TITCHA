@@ -59,10 +59,14 @@ Deno.serve(async(req:Request)=>{
   try{result=await callModel(model,3);}
   catch(primaryError){
    const status=(primaryError as {status?:number})?.status??0;
-   const fallbackModel=Deno.env.get("GEMINI_VISION_FALLBACK_MODEL")||"gemini-3.5-flash-lite";
-   if((status===404||retryable(status))&&fallbackModel!==model){
-    console.warn("Primary Gemini model unavailable; trying fallback", {model,fallbackModel,status});
-    result=await callModel(fallbackModel,2);
+   const configuredFallback=Deno.env.get("GEMINI_VISION_FALLBACK_MODEL")?.replace(/^models\//,"");
+   const defaultFallback=model==="gemini-3.5-flash-lite"?"gemini-3.8-flash":"gemini-3.5-flash-lite";
+   const aliasesSameBackend=(candidate:string)=>candidate===model||((candidate==="gemini-3.7-flash"||candidate==="gemini-3.8-flash")&&(model==="gemini-3.7-flash"||model==="gemini-3.8-flash"));
+   const fallbackModel=configuredFallback&&!aliasesSameBackend(configuredFallback)?configuredFallback:defaultFallback;
+   if(status===404||retryable(status)){
+    console.warn("Primary Gemini OCR model unavailable; trying distinct fallback", {model,fallbackModel,status});
+    try{result=await callModel(fallbackModel,2);}
+    catch(fallbackError){console.error("Gemini OCR fallback failed",{fallbackModel,status:(fallbackError as {status?:number})?.status??0,detail:fallbackError instanceof Error?fallbackError.message:"Erreur inconnue"});throw fallbackError;}
    }else throw primaryError;
   }
   const candidate=result.candidates?.[0];if(candidate?.finishReason==="MAX_TOKENS")throw new Error("La transcription est trop longue pour une seule analyse. Scinde le cours en plusieurs fichiers plus courts puis réessaie.");const extracted=(candidate?.content?.parts??[]).map((part:any)=>part.text??"").join("").trim();if(!extracted)throw new Error("Aucune information lisible n’a été extraite. Vérifie la netteté du scan ou réessaie avec un fichier moins volumineux.");
