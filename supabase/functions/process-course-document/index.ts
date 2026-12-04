@@ -46,7 +46,7 @@ Deno.serve(async(req:Request)=>{
    let lastStatus=0,lastBody="";
    for(let attempt=0;attempt<maxAttempts;attempt++){
     let response:Response;
-    try{response=await timedFetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(modelName)+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:requestBody},45000);}
+    try{response=await timedFetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(modelName)+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:requestBody},18000);}
     catch(error){lastStatus=408;lastBody=error instanceof Error?error.message:"Délai de réponse Gemini dépassé.";if(attempt===maxAttempts-1)break;await new Promise(resolve=>setTimeout(resolve,1200*Math.pow(2,attempt)));continue;}
     if(response.ok)return await response.json();
     lastStatus=response.status;lastBody=(await response.text()).slice(0,350);
@@ -56,7 +56,7 @@ Deno.serve(async(req:Request)=>{
    throw Object.assign(new Error("Gemini "+modelName+" ("+lastStatus+") : "+lastBody),{status:lastStatus});
   };
   let result:any;
-  try{result=await callModel(model,3);}
+  try{result=await callModel(model,1);}
   catch(primaryError){
    const status=(primaryError as {status?:number})?.status??0;
    const configuredFallback=Deno.env.get("GEMINI_VISION_FALLBACK_MODEL")?.replace(/^models\//,"");
@@ -65,7 +65,7 @@ Deno.serve(async(req:Request)=>{
    const fallbackModel=configuredFallback&&!aliasesSameBackend(configuredFallback)?configuredFallback:defaultFallback;
    if(status===404||retryable(status)){
     console.warn("Primary Gemini OCR model unavailable; trying distinct fallback", {model,fallbackModel,status});
-    try{result=await callModel(fallbackModel,2);}
+    try{result=await callModel(fallbackModel,1);}
     catch(fallbackError){console.error("Gemini OCR fallback failed",{fallbackModel,status:(fallbackError as {status?:number})?.status??0,detail:fallbackError instanceof Error?fallbackError.message:"Erreur inconnue"});throw fallbackError;}
    }else throw primaryError;
   }
