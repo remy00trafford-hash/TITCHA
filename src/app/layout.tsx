@@ -1,5 +1,8 @@
 import './globals.css';
+import type { Viewport } from 'next';
 import AppBackButton from '@/components/AppBackButton';
+
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export const metadata = {
   title: 'TITCHA — Apprendre avec confiance',
