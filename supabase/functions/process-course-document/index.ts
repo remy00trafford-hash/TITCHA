@@ -39,7 +39,7 @@ Deno.serve(async(req:Request)=>{
    "Signale les passages réellement non déchiffrables par [illisible]. N'invente aucun titre, chiffre, mot, formule ou légende.",
    "Sépare les pages par une ligne horizontale Markdown (---) sans mélanger leur contenu. Ne transforme pas un paragraphe en titre sans indice visuel.",
    "N'ajoute ni introduction, ni conclusion, ni commentaire : retourne uniquement la transcription structurée."
-  ].join("\\n");
+  ].join("\n");
   const requestBody=JSON.stringify({contents:[{role:"user",parts:[{text:prompt},{file_data:{mime_type:doc.mime_type,file_uri:geminiFile.uri}}]}],generationConfig:{maxOutputTokens:16000}});
   const retryable=(status:number)=>status===408||status===429||status===500||status===502||status===503||status===504;
   const callModel=async(modelName:string,maxAttempts:number)=>{
