@@ -519,3 +519,19 @@ body{width:100%;min-width:320px;overflow-x:clip}
 
 /* KaTeX scientific notation inside teacher messages */
 .prof-markdown .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 0;margin:12px 0}.prof-markdown .katex{font-size:1.02em}
+
+/* Dedicated diagram layouts in the schemas workspace */
+.diagram-flow.diagram-comparison,.diagram-flow.diagram-cycle,.diagram-flow.diagram-hierarchy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.diagram-flow.diagram-comparison .diagram-step-wrap,.diagram-flow.diagram-cycle .diagram-step-wrap,.diagram-flow.diagram-hierarchy .diagram-step-wrap{min-width:0;justify-content:flex-start}
+.diagram-flow.diagram-comparison .diagram-connector,.diagram-flow.diagram-cycle .diagram-connector,.diagram-flow.diagram-hierarchy .diagram-connector{display:none}
+.diagram-flow.diagram-hierarchy .diagram-step-wrap:first-child{grid-column:1/-1;max-width:70%;justify-self:center;width:100%}
+.diagram-flow.diagram-comparison .diagram-node{height:100%;border-top:3px solid #8190ec}
+.diagram-flow.diagram-cycle .diagram-node{height:100%;border-color:#c8d0ff;background:linear-gradient(135deg,#f7f8ff,#fff)}
+.diagram-cycle-return{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px;border:1px dashed #8995df;border-radius:12px;color:#4858b8;font-size:12px;font-weight:800;background:#f7f8ff}
+.diagram-cycle-return span{font-size:22px}
+@media(max-width:560px){.diagram-flow.diagram-comparison,.diagram-flow.diagram-cycle,.diagram-flow.diagram-hierarchy{grid-template-columns:minmax(0,1fr)}.diagram-flow.diagram-hierarchy .diagram-step-wrap:first-child{grid-column:auto;max-width:100%}.diagram-cycle-return{grid-column:auto}}
+.prof-inline-diagram.diagram-cycle .prof-inline-steps:after{content:'↶  Retour au début';display:flex;justify-content:center;grid-column:1/-1;padding:9px;border:1px dashed #8995df;border-radius:10px;color:#4858b8;font-size:11px;font-weight:800}
+.prof-inline-diagram.diagram-hierarchy .prof-inline-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prof-inline-diagram.diagram-hierarchy .prof-inline-step:first-child{grid-column:1/-1;width:75%;justify-self:center}
+.prof-inline-diagram.diagram-hierarchy .prof-inline-arrow{display:none}
+@media(max-width:540px){.prof-inline-diagram.diagram-hierarchy .prof-inline-steps{grid-template-columns:1fr}.prof-inline-diagram.diagram-hierarchy .prof-inline-step:first-child{grid-column:auto;width:100%}}
