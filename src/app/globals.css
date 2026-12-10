@@ -516,3 +516,6 @@ body{width:100%;min-width:320px;overflow-x:clip}
 .prof-inline-diagram.diagram-comparison .prof-inline-arrow,.prof-inline-diagram.diagram-cycle .prof-inline-arrow{display:none}
 .prof-inline-diagram.diagram-hierarchy .prof-inline-step>div:first-child{margin-left:calc(var(--depth,0)*12px);border-left:3px solid #8492ed}
 @media(max-width:540px){.prof-inline-diagram.diagram-comparison .prof-inline-steps,.prof-inline-diagram.diagram-cycle .prof-inline-steps{grid-template-columns:1fr}}
+
+/* KaTeX scientific notation inside teacher messages */
+.prof-markdown .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 0;margin:12px 0}.prof-markdown .katex{font-size:1.02em}
