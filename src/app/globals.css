@@ -494,3 +494,25 @@ body{width:100%;min-width:320px;overflow-x:clip}
  .prof-side .field{margin:4px 0 8px}
  .prof-chat{min-height:560px}
 }
+
+/* Prof IA: safe Markdown rendering, accessible reading width and structured diagrams */
+.prof-markdown{font-size:13px;line-height:1.75;color:inherit;overflow-wrap:anywhere}
+.prof-markdown>*:first-child{margin-top:0}
+.prof-markdown>*:last-child{margin-bottom:0}
+.prof-markdown p{margin:8px 0;white-space:normal}
+.prof-markdown h1,.prof-markdown h2,.prof-markdown h3,.prof-markdown h4{margin:17px 0 8px;color:#172554;font-weight:850;line-height:1.3}
+.prof-markdown h1{font-size:19px}.prof-markdown h2{font-size:17px}.prof-markdown h3{font-size:15px}.prof-markdown h4{font-size:13px}
+.prof-markdown strong{font-weight:850;color:#172554}
+.prof-markdown ul,.prof-markdown ol{margin:8px 0;padding-left:22px}
+.prof-markdown li{margin:4px 0;padding-left:2px}
+.prof-markdown blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid #8292f4;background:#f5f6ff;border-radius:0 9px 9px 0}
+.prof-markdown code{padding:2px 5px;border-radius:5px;background:#f0f2f8;font-size:.92em}
+.prof-markdown pre{max-width:100%;overflow:auto;padding:12px;border-radius:10px;background:#f3f5fa}
+.prof-markdown table{display:block;width:100%;overflow-x:auto;border-collapse:collapse}
+.prof-markdown th,.prof-markdown td{padding:7px 9px;border:1px solid #e2e6f0;text-align:left}
+.prof-inline-diagram.diagram-comparison .prof-inline-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prof-inline-diagram.diagram-cycle .prof-inline-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
+.prof-inline-diagram .prof-inline-steps{display:flex;flex-direction:column;align-items:stretch}
+.prof-inline-diagram.diagram-comparison .prof-inline-arrow,.prof-inline-diagram.diagram-cycle .prof-inline-arrow{display:none}
+.prof-inline-diagram.diagram-hierarchy .prof-inline-step>div:first-child{margin-left:calc(var(--depth,0)*12px);border-left:3px solid #8492ed}
+@media(max-width:540px){.prof-inline-diagram.diagram-comparison .prof-inline-steps,.prof-inline-diagram.diagram-cycle .prof-inline-steps{grid-template-columns:1fr}}
