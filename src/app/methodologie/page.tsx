@@ -1,49 +1,55 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
-import {Globe2,Dna,PenLine} from 'lucide-react';
+import {Globe2,Dna,PenLine,BookOpen,ClipboardList,ArrowRight} from 'lucide-react';
 
 const guides = {
  hg: {
-  title: 'Dissertation en histoire-géographie',
-  intro: 'La dissertation est une démonstration organisée : analyser le sujet, poser une problématique et construire une réponse argumentée avec des connaissances précises.',
-  steps: [
-   ['Analyser le sujet','Repère les mots-clés, définis les notions et identifie les limites chronologiques en histoire ou spatiales en géographie. Reformule le sujet pour vérifier que tu l’as compris.'],
-   ['Construire la problématique','Transforme le sujet en une question directrice qui fait apparaître le problème à résoudre.'],
-   ['Préparer le plan détaillé','Classe tes connaissances en deux ou trois grandes parties équilibrées. Pour chaque idée, prévois une explication et un exemple précis : date, acteur, lieu ou fait vérifiable.'],
-   ['Rédiger l’introduction','Présente le contexte, définis et délimite le thème, formule la problématique puis annonce les axes du devoir.'],
-   ['Rédiger le développement','Développe une idée principale par paragraphe. Appuie-la par des faits précis et explique leur lien avec le sujet. Fais une transition logique entre les parties.'],
-   ['Conclure et relire','Réponds à la problématique par un bilan synthétique. Relis les dates, les noms et la cohérence du raisonnement.']
+  title: 'Méthodologie de la dissertation en Histoire-Géographie',
+  intro: 'La dissertation est une démonstration organisée. Elle comprend une introduction, un corps du devoir et une conclusion. La méthode ci-dessous reprend le référentiel de travail défini pour TITCHA.',
+  sections: [
+   {title:'1. Analyser le sujet et les verbes-habiletés', text:'Repère les mots-clés, définis les notions et délimite le sujet. En histoire, précise les limites chronologiques ; en géographie, précise le cadre spatial et les échelles concernées. Identifie le verbe de la consigne : il détermine le travail attendu.', bullets:['Citer : donner des éléments précis.','Énumérer : présenter plusieurs éléments successivement, dans l’ordre demandé.','Définir : donner le sens exact d’une notion.','Présenter : exposer les caractéristiques essentielles.','Décrire : faire une présentation détaillée des faits ou d’un espace.','Exposer : développer une explication organisée.','Déterminer : établir précisément un résultat ou un élément.','Déduire : tirer une conclusion à partir d’éléments disponibles.','Identifier : reconnaître et nommer exactement un fait, une situation ou un élément.']},
+   {title:'2. Construire la problématique', text:'Transforme le sujet en un problème central auquel tout le devoir devra répondre. La problématique découle de l’analyse du sujet : elle ne doit pas simplement répéter son intitulé. Elle peut être formulée sous forme de question ou d’affirmation précise.'},
+   {title:'3. Préparer le plan détaillé', text:'Classe les connaissances utiles en trois axes ou questions lorsque le sujet et la consigne le permettent. Chaque axe doit apporter une partie de la réponse. Prévois pour chaque idée des explications et des faits précis : dates, acteurs, lieux, exemples ou données vérifiables. Écarte les informations hors sujet.'},
+   {title:'4. Rédiger l’introduction : la règle des 3 P', text:'L’introduction est rédigée en un seul bloc cohérent, dans cet ordre : Préambule, Problématique, Plan.', bullets:['PRÉAMBULE — En Histoire : situe le contexte historique et les circonstances qui conduisent au sujet. En Géographie : présente le cadre ou le grand ensemble géographique dans lequel s’inscrit le sujet. Le préambule amène naturellement le problème.','PROBLÉMATIQUE — Formule clairement le problème central auquel le devoir doit répondre. Évite de recopier simplement le sujet. Une formulation affirmative est possible et souvent préférable lorsqu’elle est claire.','PLAN — Annonce les grandes idées dans leur ordre de traitement. Tu peux utiliser « d’abord », « ensuite » et « enfin », avec des verbes adaptés aux habiletés demandées.']},
+   {title:'5. Rédiger le corps du devoir', text:'Respecte exactement le plan annoncé. Dans le modèle de référence TITCHA, trois questions ou axes peuvent correspondre à trois paragraphes argumentés. Chaque paragraphe développe une idée précise, l’explique et l’appuie sur des informations pertinentes. Commence par une phrase introductive si nécessaire. À la fin du premier axe, rédige une transition qui montre le lien logique avec le deuxième axe. Ne juxtapose pas des faits : explique leur rapport avec le sujet.'},
+   {title:'6. Rédiger la conclusion', text:'La conclusion comporte trois éléments : un bilan bref des grandes idées développées, une réponse claire à la problématique et une ouverture pertinente vers un autre problème lié au sujet. L’ouverture doit rester liée au thème et ne pas introduire un sujet sans rapport.'},
+   {title:'7. Présenter et relire la copie', text:'Vérifie que l’introduction contient bien les 3 P, que le développement suit le plan annoncé et que la conclusion répond à la problématique. Contrôle les dates, les noms propres, les lieux et la cohérence des arguments. Pour une copie modèle à recopier, rédige en paragraphes continus, sans listes à puces ni astérisques.'}
   ],
-  example: 'Sujet : « Les conséquences de la Seconde Guerre mondiale ».\nProblématique possible : comment la guerre a-t-elle bouleversé les équilibres politiques, économiques et humains ?\nPlan possible : I. Un bilan humain et matériel considérable ; II. Un nouvel ordre politique mondial ; III. Des transformations économiques et sociales durables.',
-  avoid: ['Réciter le cours sans répondre au sujet','Oublier les limites du sujet','Accumuler des dates sans expliquer leur importance','Présenter un plan déséquilibré','Inventer un fait ou une statistique']
+  exampleTitle:'Exemple de structure — sujet historique',
+  example:'Sujet : « Les conséquences de la Seconde Guerre mondiale »\n\nPRÉAMBULE : replacer le sujet dans le contexte de la fin de la guerre.\nPROBLÉMATIQUE : montrer comment la guerre a transformé les sociétés et les rapports de puissance.\nPLAN : étudier d’abord le bilan humain et matériel, ensuite le nouvel ordre politique mondial, enfin les transformations économiques et sociales.',
+  pitfalls:['Réciter le cours sans répondre au sujet.','Confondre le préambule historique et le préambule géographique.','Oublier la problématique ou annoncer un plan qui ne répond pas au sujet.','Accumuler des dates sans expliquer leur importance.','Changer de plan au milieu du devoir ou oublier les transitions.','Inventer un fait, une date ou une statistique.']
  },
  svt: {
-  title: 'Rédaction scientifique argumentée en SVT',
-  intro: 'En SVT, la réponse construite suit une démarche scientifique. Selon la consigne de l’enseignant, elle peut prendre la forme d’une composition ou d’une dissertation scientifique : le raisonnement et l’exploitation des données priment.',
-  steps: [
-   ['Observer et relever les faits','Pars de la situation proposée. Relève les données et faits significatifs sans les interpréter trop tôt.'],
-   ['Formuler le problème scientifique','Transforme les faits observés en une ou plusieurs questions scientifiques précises.'],
-   ['Proposer des hypothèses','Énonce des explications provisoires qui peuvent être confrontées aux données ou vérifiées.'],
-   ['Prévoir une démarche','Propose les actions, expériences, comparaisons ou recherches qui permettraient de tester les hypothèses.'],
-   ['Exploiter les résultats','Présente les résultats ou documents utiles, décris les observations et interprète-les avec les connaissances du cours.'],
-   ['Construire la réponse et conclure','Organise les arguments dans un texte scientifiquement juste. Réponds au problème et précise ce que les résultats permettent réellement d’affirmer.']
+  title:'Méthodologie des épreuves de SVT',
+  intro:'En SVT, TITCHA distingue deux grands types d’exercice : la restitution organisée des connaissances (Partie I) et l’exploitation de documents / résolution de problème (Partie II). Il ne faut pas confondre leurs démarches.',
+  sections:[
+   {title:'PARTIE I — Restitution organisée des connaissances',text:'L’objectif est de répondre à une consigne scientifique précise en mobilisant des connaissances exactes et organisées. Il ne s’agit pas de réciter tout le chapitre. La réponse est évaluée selon sa pertinence, la maîtrise du vocabulaire et des outils scientifiques, la cohérence du raisonnement et le soin de la copie.'},
+   {title:'1. Préparer la Partie I',text:'Analyse le verbe d’action (expliquer, comparer, montrer, exposer…). Définis les mots-clés scientifiques et délimite le sujet. Sélectionne les notions, mécanismes, expériences et schémas réellement utiles. Construis deux ou trois axes équilibrés selon la logique du sujet et écarte les connaissances hors sujet.'},
+   {title:'2. Introduire la Partie I',text:'Rédige un seul paragraphe cohérent : amène le sujet par un contexte biologique ou géologique pertinent, définis brièvement les mots-clés indispensables, formule le problème scientifique et annonce naturellement les grandes étapes du développement.'},
+   {title:'3. Développer la Partie I',text:'Rends le plan visible par des titres et sous-titres courts. Développe une idée principale par paragraphe. Explique les mécanismes en reliant les causes, les étapes et les conséquences. Utilise des exemples ou expériences fiables lorsqu’ils sont pertinents. Intègre les schémas au raisonnement : annonce-les, donne-leur un titre, des légendes lisibles et des flèches cohérentes, puis explique ce qu’ils démontrent.'},
+   {title:'4. Conclure la Partie I',text:'Réponds directement à la problématique et résume les idées essentielles dans un seul paragraphe. Ajoute une ouverture scientifique seulement si elle est naturelle et pertinente.'},
+   {title:'PARTIE II — Exploitation de documents et résolution de problème',text:'Tu dois résoudre le problème posé à partir des supports fournis : expériences, tableaux, graphiques, arbres généalogiques, électrophorèses, coupes géologiques, images, etc. Analyse la consigne globale, identifie ce qu’il faut démontrer, repère les variables, les conditions et les résultats. Compare l’expérience test au témoin lorsqu’il existe et établis les liens logiques entre les documents.'},
+   {title:'5. Appliquer la méthode O-I-C à chaque document',text:'Pour chaque document, distingue strictement trois étapes.',bullets:['OBSERVATION — « Je vois que… » Décris objectivement les faits sans les expliquer prématurément. Pour un graphique ou un tableau, relève les tendances, valeurs et unités. Pour une expérience, précise les conditions et les résultats, en comparant au témoin.','INTERPRÉTATION — « Or je sais que… » Mobilise une connaissance scientifique pertinente pour expliquer les observations et les relations entre les données.','CONCLUSION PARTIELLE — « Donc j’en déduis que… » Formule une déduction précise qui contribue à résoudre le problème global.']},
+   {title:'6. Rédiger la Partie II',text:'Commence par une courte introduction qui rappelle le contexte et formule le problème. Traite les documents dans un ordre logique ; pour chacun, applique Observation, Interprétation et Conclusion partielle. Relie les documents par des transitions. Termine par une synthèse globale qui met en relation les conclusions partielles et répond explicitement à la consigne. Ajoute un schéma-bilan si la consigne le demande ou s’il clarifie réellement le mécanisme.'},
+   {title:'7. Éviter les erreurs scientifiques',text:'Utilise le vocabulaire exact et explique les termes nécessaires. N’invente jamais de résultats, valeurs, unités, expériences ou conclusions absents des documents. Ne confonds pas description et interprétation. Ne récite pas le cours à la place d’exploiter les documents et ne termine pas une Partie II sans synthèse globale.'}
   ],
-  example: 'Observation : après suppression d’une structure, le phénomène étudié diminue.\nInterprétation : cette structure intervient dans le mécanisme, mais cette observation seule ne prouve pas qu’elle en est l’unique cause.\nConclusion : les résultats soutiennent son rôle ; il faut confronter cette conclusion aux autres données disponibles.',
-  avoid: ['Réciter des définitions sans les relier au problème','Confondre observation et interprétation','Décrire un graphique sans exploiter ses tendances','Affirmer une causalité à partir d’une simple corrélation','Oublier les unités, axes ou conditions expérimentales']
+  exampleTitle:'Exemple de raisonnement O-I-C',
+  example:'OBSERVATION : le document montre que la quantité mesurée augmente lorsque la condition expérimentale change.\n\nINTERPRÉTATION : une connaissance du cours permet d’expliquer le lien entre cette condition et le phénomène observé.\n\nCONCLUSION PARTIELLE : les résultats soutiennent cette explication, dans les limites des données fournies.',
+  pitfalls:['Réciter des définitions sans les relier à la consigne.','Confondre observation et interprétation.','Décrire un graphique sans citer les tendances ni les unités.','Affirmer une causalité que les documents ne démontrent pas.','Oublier la synthèse globale en Partie II.']
  }
 };
-
-type Subject = keyof typeof guides;
-
+type Subject=keyof typeof guides;
 export default function MethodologiePage(){
- const [subject,setSubject]=useState<Subject>('hg'); const [open,setOpen]=useState(0); const guide=guides[subject];
+ const [subject,setSubject]=useState<Subject>('hg');
+ const [open,setOpen]=useState(0);
+ const guide=guides[subject];
  return <main className="wrap methodology-page">
-  <section className="methodology-hero"><span className="welcome-eyebrow">APPRENDRE À RÉDIGER AVEC MÉTHODE</span><h1>Découvrir les méthodologies</h1><p>Des guides progressifs pour construire un devoir clair, organisé et argumenté.</p><Link href="/tableau-de-bord" className="method-back">← Mon espace</Link></section>
+  <section className="methodology-hero"><span className="welcome-eyebrow">APPRENDRE À RÉDIGER AVEC MÉTHODE</span><h1>Découvrir les méthodologies</h1><p>Des démarches distinctes et détaillées pour réussir les devoirs en Histoire-Géographie et en SVT.</p><Link href="/tableau-de-bord" className="method-back">← Mon espace</Link></section>
   <div className="method-tabs" role="tablist" aria-label="Choisir une matière"><button role="tab" aria-selected={subject==='hg'} className={subject==='hg'?'active':''} onClick={()=>{setSubject('hg');setOpen(0);}}><Globe2 size={17} aria-hidden="true"/> Histoire-Géographie</button><button role="tab" aria-selected={subject==='svt'} className={subject==='svt'?'active':''} onClick={()=>{setSubject('svt');setOpen(0);}}><Dna size={17} aria-hidden="true"/> SVT</button></div>
   <section className="method-intro"><span className="method-subject-icon">{subject==='hg'?<Globe2 size={30}/>:<Dna size={30}/>}</span><div><h2>{guide.title}</h2><p>{guide.intro}</p></div></section>
-  <section className="method-learning"><div className="method-steps"><div className="method-section-heading"><span>GUIDE PAS À PAS</span><h2>Construire ton devoir</h2></div>{guide.steps.map(([title,description],i)=><article className={'method-step '+(open===i?'expanded':'')} key={title}><button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i}><span className="method-number">{String(i+1).padStart(2,'0')}</span><b>{title}</b><span className="method-chevron">{open===i?'−':'+'}</span></button>{open===i&&<p>{description}</p>}</article>)}</div>
-   <aside className="method-aside"><span><PenLine size={25}/></span><h3>Exemple de raisonnement</h3><pre>{guide.example}</pre><h3>Erreurs à éviter</h3><ul>{guide.avoid.map(item=><li key={item}>{item}</li>)}</ul></aside></section>
-  <p className="method-note">Ces fiches sont un guide de travail. Les consignes de ton professeur et les exigences de ton programme restent prioritaires.</p>
+  <section className="method-learning"><div className="method-steps"><div className="method-section-heading"><span>GUIDE COMPLET</span><h2>Suivre la méthode étape par étape</h2></div>{guide.sections.map((section,i)=><article className={'method-step '+(open===i?'expanded':'')} key={section.title}><button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i}><span className="method-number">{String(i+1).padStart(2,'0')}</span><b>{section.title}</b><span className="method-chevron">{open===i?'−':'+'}</span></button>{open===i&&<div className="method-step-content"><p>{section.text}</p>{section.bullets&&<ul>{section.bullets.map(item=><li key={item}>{item}</li>)}</ul>}</div>}</article>)}</div>
+   <aside className="method-aside"><span><PenLine size={25}/></span><h3>{guide.exampleTitle}</h3><pre>{guide.example}</pre><h3>Erreurs à éviter</h3><ul>{guide.pitfalls.map(item=><li key={item}>{item}</li>)}</ul></aside></section>
+  <p className="method-note">Ce guide reprend le référentiel méthodologique de travail défini pour TITCHA. Les consignes spécifiques de l’enseignant et celles de l’épreuve restent prioritaires.</p>
  </main>;
 }
