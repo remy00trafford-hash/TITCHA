@@ -535,3 +535,89 @@ body{width:100%;min-width:320px;overflow-x:clip}
 .prof-inline-diagram.diagram-hierarchy .prof-inline-step:first-child{grid-column:1/-1;width:75%;justify-self:center}
 .prof-inline-diagram.diagram-hierarchy .prof-inline-arrow{display:none}
 @media(max-width:540px){.prof-inline-diagram.diagram-hierarchy .prof-inline-steps{grid-template-columns:1fr}.prof-inline-diagram.diagram-hierarchy .prof-inline-step:first-child{grid-column:auto;width:100%}}
+
+
+/* TITCHA — viewport dynamique iOS/Android et zones de sécurité */
+html {
+  min-height: 100%;
+  min-height: 100svh;
+}
+@supports (height: 100dvh) {
+  html { min-height: 100dvh; }
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+@supports (height: 100dvh) {
+  body { min-height: 100dvh; }
+}
+
+/* Les écrans restent extensibles : la hauteur dynamique ne bloque jamais le scroll. */
+.landing,
+.auth-page,
+.dashboard-page,
+.documents-page,
+.prof-page {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+@supports (height: 100dvh) {
+  .landing,
+  .auth-page,
+  .dashboard-page,
+  .documents-page,
+  .prof-page {
+    min-height: 100dvh;
+  }
+}
+
+/* Safe areas : encoche, Dynamic Island et barre d'accueil iPhone. */
+.auth-page {
+  padding-left: max(17px, env(safe-area-inset-left));
+  padding-right: max(17px, env(safe-area-inset-right));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+.auth-header {
+  padding-top: env(safe-area-inset-top);
+}
+.auth-footer {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.app-back-button {
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+}
+.wrap {
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+.original-course-preview iframe {
+  height: min(80dvh, 850px);
+  max-height: 850px;
+}
+@media (max-width: 760px) {
+  .auth-page {
+    padding-left: max(17px, env(safe-area-inset-left));
+    padding-right: max(17px, env(safe-area-inset-right));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .auth-layout {
+    min-width: 0;
+    width: 100%;
+  }
+  .auth-card,
+  .auth-guide,
+  .auth-header,
+  .auth-footer {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .auth-home {
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+  .original-course-preview iframe {
+    height: min(65dvh, 780px);
+    min-height: 300px;
+  }
+}
